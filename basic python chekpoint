@@ -1,0 +1,31 @@
+import random
+
+while True:
+  tent = 0
+  nombre = random.randint(1, 20)
+  max_tentatives = 5
+  gagne = False
+
+  while tent < max_tentatives:
+    devine = int(input(f"Devinez le nombre entre 1 et 20 (Tentative {tent + 1}/{max_tentatives}) : "))
+    tent += 1
+
+    if devine < nombre:
+      print("Too Low !")
+    elif devine > nombre:
+      print("Too High !")
+    else:
+      print("Correct !")
+      gagne = True
+      break
+
+  if gagne:
+    print(f"Félicitations ! Vous avez trouvé en {tent} tentative(s).")
+  else:
+    print(f"Dommage ! Vous avez épuisé vos {max_tentatives} tentatives. Le nombre était {nombre}.")
+
+  replay = input("Voulez-vous rejouer (yes/no) ? ").strip().lower()
+  if replay != "yes":
+    print("Merci d'avoir joué ! À bientôt.")
+    break
+    
